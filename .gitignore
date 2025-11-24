@@ -1,0 +1,12 @@
+doc/
+models/
+models.zip
+
+__pycache__/
+.DS_Store
+.env
+.venv
+env/
+venv/
+*.ipynb_checkpoints
+

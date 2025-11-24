@@ -1,0 +1,11 @@
+numpy
+pandas
+scipy
+torch
+torchaudio
+transformers
+librosa
+soundfile
+matplotlib
+pyannote.audio
+accelerate
