@@ -1,0 +1,14 @@
+{
+  "status": "CRITICAL",
+  "incident_count": 1,
+  "incidents": [
+    {
+      "start": 17.0,
+      "end": 23.0,
+      "peak": 0.7637467730381111,
+      "duration": 6.0
+    }
+  ],
+  "max_stress": 0.76,
+  "file": "estado_tarjeta_enfado.mp3"
+}

@@ -1,0 +1,22 @@
+[
+  {
+    "file": "cargo_tarjeta_enfado.mp3",
+    "status": "success",
+    "overall_sentiment": "Anger"
+  },
+  {
+    "file": "estado_tarjeta_enfado.mp3",
+    "status": "success",
+    "overall_sentiment": "Anger"
+  },
+  {
+    "file": "movimientos_marzo_normal.mp3",
+    "status": "success",
+    "overall_sentiment": "Neutral"
+  },
+  {
+    "file": "trato_oficina_enfado.mp3",
+    "status": "success",
+    "overall_sentiment": "Anger"
+  }
+]

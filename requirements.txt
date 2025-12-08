@@ -9,3 +9,5 @@ soundfile
 matplotlib
 pyannote.audio
 accelerate
+pyyaml
+openai

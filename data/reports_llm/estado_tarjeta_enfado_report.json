@@ -1,0 +1,15 @@
+{
+  "file_name": "estado_tarjeta_enfado.mp3",
+  "overall_sentiment": "Anger",
+  "stress_events": [
+    {
+      "start": "00:05",
+      "end": "00:12",
+      "type": "High Pitch",
+      "sentiment": "Anger",
+      "intensity": 7,
+      "description": "Aumento notable en el tono de voz al expresar frustraci\u00f3n por la demora."
+    }
+  ],
+  "status": "success"
+}

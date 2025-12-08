@@ -1,0 +1,100 @@
+
+# ==============================================================================
+# CONFIGURACIÓN DEL SISTEMA DE ANÁLISIS FORENSE DE ESTRÉS ACÚSTICO
+# Perfil: Optimizado para Español (México) - Call Center Financiero
+# ==============================================================================
+
+# Ruta local del modelo descargado (offline)
+model: "./models/wav2vec2-emotion"
+
+
+audio:
+  sample_rate: 16000
+  # Tamaño de la ventana de análisis. 3.0s es ideal para el habla rápida mexicana.
+  # Ventanas de 5s suelen "diluir" los insultos o gritos cortos.
+  window_seconds: 3.0 
+  
+  # Cuánto avanza la ventana. 1.0s significa que hay 2.0s de solapamiento (overlap).
+  # Esto asegura que si un grito ocurre entre dos ventanas, lo capturamos.
+  stride_seconds: 1.0
+  # Producción: forzar audio estéreo y usar canal objetivo (0=izq/cliente, 1=der/agente)
+  # Para pruebas con audios mono, desactivar force_stereo.
+  force_stereo: false
+  target_channel: 0
+  
+  # Parámetros técnicos para evitar saturar la memoria GPU/CPU
+  emotion_batch_size: 8 
+  max_segments: 600
+
+calibration:
+  # --- EL CEREBRO DE LA LÍNEA BASE DINÁMICA ---
+  
+  # Cantidad de segmentos pasados para calcular el "promedio" del usuario.
+  # 5 segmentos = ~5-8 segundos de memoria. 
+  # Permite detectar cambios rápidos (ej. cliente pasa de tranquilo a furioso).
+  history_window: 5     
+  
+  # Sensibilidad a desviaciones estándar. 
+  # 2.0 significa: "Si el volumen sube el doble de su varianza normal, alerta".
+  z_score_threshold: 2.0 
+  
+  # Segundos iniciales a ignorar. Vital para evitar falsos positivos al descolgar
+  # el teléfono o decir "Bueno?".
+  warmup_seconds: 3.0
+
+weights:
+  # --- LA FÓRMULA DEL ESTRÉS (Física + Semántica) ---
+  
+  # Peso de la IA (Emoción). 0.60 es alto porque ahora usamos multiplicadores
+  # que anulan el impacto si la emoción es Neutral.
+  emotion_weight: 0.30
+  
+  # Peso de la Energía (Volumen/Gritos).
+  energy_weight: 0.50
+  
+  # Peso del Pitch (Agudos/Tensión vocal).
+  pitch_weight: 0.20
+
+  # Multiplicadores Semánticos: 
+  # Definen qué emociones suman estrés y cuáles no.
+  emotion_multipliers:
+    #anger: 1.0      # Ira: Impacto Total
+    #fear: 0.8       # Miedo: Impacto Alto
+    #disgust: 0.6    # Desprecio: Impacto Medio
+    #sadness: 0.4    # Tristeza: Impacto Bajo
+    #neutral: 0.0    # Neutral: NO suma estrés (Filtro de Ruido)
+    #happiness: -0.1 # Felicidad: Reduce levemente el estrés
+    angry: 1.0
+    disgust: 1.0
+    surprised: 0.5
+    fearful: 0.5
+    calm: -0.2
+    sad: -0.2
+    neutral: -0.2
+    happy: -0.2
+    other: 0.0
+    
+
+incident:
+  # --- REGLAS DE NEGOCIO PARA ALERTAS ---
+  
+  # Nivel de Estrés (0.0 a 1.0) para considerar un segmento como "peligroso".
+  stress_threshold: 0.62 
+  
+  # Filtro de Suavizado (Rolling Mean).
+  # Ayuda a ignorar picos de milisegundos (golpes de micro).
+  smoothing_window: 4
+  
+  # Duración mínima de un evento para ser real (filtra toses o risas cortas).
+  min_event_duration: 2.5
+  
+  # REGLA 1: Recurrencia. Si hay 2 o más gritos cortos -> ALERTA.
+  min_incident_count: 2
+  
+  # REGLA 2: Furia Sostenida. Si hay 1 solo grito pero dura > 5s -> ALERTA.
+  sustained_event_threshold: 5.0
+
+output:
+  save_plots: true
+  plots_dir: "./output/plots"
+  reports_dir: "./output/reports"

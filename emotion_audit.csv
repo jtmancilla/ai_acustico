@@ -1,0 +1,5 @@
+file,frames,status,top_label,top_label_support,top_label_mean_conf,angry_count,angry_mean_conf,calm_count,calm_mean_conf,disgust_count,disgust_mean_conf,fearful_count,fearful_mean_conf,happy_count,happy_mean_conf,neutral_count,neutral_mean_conf,sad_count,sad_mean_conf,surprised_count,surprised_mean_conf
+movimientos_marzo_normal.mp3,18,OK,calm,17,0.13495313157053554,0,0.0,17,0.13495313157053554,0,0.0,1,0.132078617811203,0,0.0,0,0.0,0,0.0,0,0.0
+trato_oficina_enfado.mp3,20,OK,surprised,9,0.13305359913243187,0,0.0,8,0.13592373579740524,1,0.13083545863628387,2,0.1316596269607544,0,0.0,0,0.0,0,0.0,9,0.13305359913243187
+estado_tarjeta_enfado.mp3,14,OK,surprised,11,0.1343266638842496,1,0.13294383883476257,1,0.13537004590034485,0,0.0,0,0.0,0,0.0,1,0.13674962520599365,0,0.0,11,0.1343266638842496
+cargo_tarjeta_enfado.mp3,16,OK,surprised,10,0.13368418961763381,1,0.13254646956920624,5,0.1331798791885376,0,0.0,0,0.0,0,0.0,0,0.0,0,0.0,10,0.13368418961763381

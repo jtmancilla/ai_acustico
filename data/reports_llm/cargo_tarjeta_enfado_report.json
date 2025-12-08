@@ -1,0 +1,23 @@
+{
+  "file_name": "cargo_tarjeta_enfado.mp3",
+  "overall_sentiment": "Anger",
+  "stress_events": [
+    {
+      "start": "00:10",
+      "end": "00:15",
+      "type": "High Pitch",
+      "sentiment": "Anger",
+      "intensity": 7,
+      "description": "Elevaci\u00f3n del tono al pedir explicaciones."
+    },
+    {
+      "start": "00:20",
+      "end": "00:25",
+      "type": "Shouting",
+      "sentiment": "Anger",
+      "intensity": 8,
+      "description": "Aumento del volumen al insistir en la explicaci\u00f3n del cargo."
+    }
+  ],
+  "status": "success"
+}

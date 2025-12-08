@@ -1,0 +1,22 @@
+{
+  "status": "CRITICAL",
+  "incident_count": 2,
+  "incidents": [
+    {
+      "start": 11.0,
+      "end": 15.0,
+      "peak": 0.7017775964686912,
+      "duration": 4.0,
+      "dominant_emotion": "calm"
+    },
+    {
+      "start": 22.0,
+      "end": 28.0,
+      "peak": 0.7297121626588277,
+      "duration": 6.0,
+      "dominant_emotion": "surprised"
+    }
+  ],
+  "max_stress": 0.73,
+  "file": "cargo_tarjeta_enfado.mp3"
+}

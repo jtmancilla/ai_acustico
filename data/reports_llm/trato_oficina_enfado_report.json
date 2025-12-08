@@ -1,0 +1,23 @@
+{
+  "file_name": "trato_oficina_enfado.mp3",
+  "overall_sentiment": "Anger",
+  "stress_events": [
+    {
+      "start": "00:12",
+      "end": "00:18",
+      "type": "High Pitch",
+      "sentiment": "Anger",
+      "intensity": 7,
+      "description": "Elevaci\u00f3n del tono al expresar frustraci\u00f3n por el trato recibido."
+    },
+    {
+      "start": "00:25",
+      "end": "00:30",
+      "type": "Shouting",
+      "sentiment": "Anger",
+      "intensity": 8,
+      "description": "Aumento notable del volumen al exigir un trato normal."
+    }
+  ],
+  "status": "success"
+}

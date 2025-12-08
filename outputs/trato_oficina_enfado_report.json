@@ -1,0 +1,20 @@
+{
+  "status": "CRITICAL",
+  "incident_count": 2,
+  "incidents": [
+    {
+      "start": 10.0,
+      "end": 15.0,
+      "peak": 0.7007196458316599,
+      "duration": 5.0
+    },
+    {
+      "start": 21.0,
+      "end": 25.0,
+      "peak": 0.6603203572060257,
+      "duration": 4.0
+    }
+  ],
+  "max_stress": 0.7,
+  "file": "trato_oficina_enfado.mp3"
+}
